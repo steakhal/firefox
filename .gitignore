@@ -3,6 +3,16 @@
 # See docs/code-quality/lint/linters/ignorefile.rst for lint-ignore-next-line
 # syntax.
 
+collect-dir/
+report/
+.envrc
+saargs-for-collect.txt
+saargs-for-analyze.txt
+collect.log
+analyze.log
+**/*.direct-overriders
+
+
 # Filenames that should be ignored wherever they appear
 *~
 *.pyc
