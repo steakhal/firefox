@@ -1,0 +1,33 @@
+# Based of browser/config/mozconfigs/linux64/debug-static-analysis-clang 
+# And ./mach configure -- --help
+
+mk_add_options AUTOCLOBBER=1
+# mk_add_options CC=/home/steak/git/llvm-project/build/reldeb/bin/clang
+# mk_add_options CXX=/home/steak/git/llvm-project/build/reldeb/bin/clang++
+# mk_add_options HOST_CC=/home/steak/git/llvm-project/build/reldeb/bin/clang
+# mk_add_options HOST_CXX=/home/steak/git/llvm-project/build/reldeb/bin/clang++
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-firefox
+# mk_add_options CXXFLAGS=""
+# CCACHE_PREFIX=
+
+ac_add_options --disable-optimize
+ac_add_options --disable-tests
+ac_add_options --enable-debug
+ac_add_options --enable-linker=lld
+ac_add_options --enable-project=browser
+ac_add_options --with-ccache=ccache
+
+
+# RUN: ./mach configure
+# RUN: ./mach build
+
+# In case of failures
+#   ./mach busted
+
+# To create a full compile_commands.json
+#   ./mach build-backend --backend=CompileDB
+#
+# To a specific file
+#   ./mach compileflags path/to/file
+#
+# See docs/contributing/editors/others.rst
