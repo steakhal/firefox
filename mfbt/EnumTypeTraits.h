@@ -83,7 +83,7 @@ struct EnumTypeFitsWithin
 template <typename T>
 inline constexpr auto UnderlyingValue(const T v) {
   static_assert(std::is_enum_v<T>);
-  return static_cast<typename std::underlying_type<T>::type>(v);
+  return static_cast<typename std::underlying_type_t<T>>(v);
 }
 
 /*
