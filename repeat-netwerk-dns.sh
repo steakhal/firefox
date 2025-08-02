@@ -22,6 +22,9 @@ fd -HI ".*direct-overriders$" --exec rm -f "{}"
 # We already have the compile commands.
 head netwerk-dns.json
 
+# Build the .inc generated files that are used by this build target.
+make -C obj-firefox/netwerk -j $(nproc)
+
 # Enable the metadata collection.
 echo "-Xclang -fanalyzer-emit-direct-overriders" > saargs-for-collect.txt
 
@@ -41,7 +44,7 @@ CodeChecker analyze netwerk-dns.json \
 
 cat > saargs-for-analyze.txt <<EOF
 -Xclang -analyzer-config -Xclang direct-overriders-file=$PWD/collect-dir/overriders.txt
--Xclang -analyzer-checker=debug.ExprInspection
+-Xclang -analyzer-checker=debug.ExprInspection,debug.TaintTest
 EOF
 
 # Merge the direct overriders into a single file.
